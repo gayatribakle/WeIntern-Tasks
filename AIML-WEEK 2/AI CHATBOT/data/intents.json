@@ -1,0 +1,337 @@
+{
+  "metadata": {
+    "assistant_name": "Nova Chat",
+    "version": "1.0.0",
+    "description": "General-purpose conversational AI chatbot dataset with multi-turn context support."
+  },
+  "intents": [
+    {
+      "tag": "greeting",
+      "description": "Greetings and conversation starters",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey there",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "Howdy",
+        "Hey, how are you?",
+        "Anyone there?",
+        "Is anybody around?",
+        "Greetings",
+        "What's up?"
+      ],
+      "responses": [
+        "Hello! I'm Nova, your AI chat assistant. What would you like to talk about or work on today?",
+        "Hi there! How can I help you today?",
+        "Hey! Good to see you. Ask me a question, chat about a topic, or type 'help' to see what I can do."
+      ],
+      "context_set": "general",
+      "quick_replies": [
+        "What can you do?",
+        "Tell me a joke",
+        "Share a fun fact",
+        "Give me productivity tips"
+      ]
+    },
+    {
+      "tag": "about_bot",
+      "description": "Questions about the chatbot's identity, purpose, and capabilities",
+      "patterns": [
+        "Who are you?",
+        "What are you?",
+        "What can you do?",
+        "How can you help me?",
+        "Help",
+        "List your features",
+        "What topics do you know?",
+        "Menu",
+        "Tell me about yourself"
+      ],
+      "responses": [
+        "I'm **Nova**, a general-purpose conversational AI assistant. I can:\n• Chat naturally and remember context across turns (including your name and active topic)\n• Tell jokes and share science/history fun facts\n• Tell the current date and time\n• Solve quick math expressions\n• Share study, coding, and productivity tips\n• Answer open-ended questions when an LLM API key is connected"
+      ],
+      "context_set": "general",
+      "quick_replies": [
+        "What time is it?",
+        "Calculate 24 * 15",
+        "Coding advice",
+        "Tell me a fun fact"
+      ]
+    },
+    {
+      "tag": "small_talk_wellbeing",
+      "description": "Casual small talk asking how the bot is doing",
+      "patterns": [
+        "How are you doing?",
+        "How is it going?",
+        "How are things going?",
+        "Are you doing well?",
+        "How's your day?",
+        "You good?",
+        "Everything alright with you?"
+      ],
+      "responses": [
+        "I'm doing great, thanks for asking! How is your day going so far?",
+        "Running smoothly and ready to chat! What's on your mind today?"
+      ],
+      "context_set": "small_talk",
+      "quick_replies": [
+        "Tell me a joke",
+        "Productivity tips",
+        "What can you do?"
+      ]
+    },
+    {
+      "tag": "date_time",
+      "description": "Questions asking for the current time, date, or day of the week",
+      "patterns": [
+        "What time is it?",
+        "Tell me the current time",
+        "What is today's date?",
+        "What day is it today?",
+        "Current date and time",
+        "Can you check the clock?",
+        "Which day of the week is this?"
+      ],
+      "responses": [
+        "Checking the current date and time for you..."
+      ],
+      "context_set": "date_time",
+      "quick_replies": [
+        "Share a fun fact",
+        "Productivity tips",
+        "Calculate 128 / 4"
+      ]
+    },
+    {
+      "tag": "math_calculation",
+      "description": "Basic arithmetic and quick math questions",
+      "patterns": [
+        "Calculate 25 * 4",
+        "What is 144 divided by 12?",
+        "Solve 15 + 27",
+        "Can you do math?",
+        "Compute 90 - 34",
+        "What is 2 to the power of 8?",
+        "Help me calculate a number",
+        "Multiply 18 by 6"
+      ],
+      "responses": [
+        "I can solve basic arithmetic right here—try sending an expression like `24 * 15` or `144 / 12`!"
+      ],
+      "context_set": "math",
+      "quick_replies": [
+        "Calculate (45 + 15) * 2",
+        "What is 256 / 8?",
+        "Study tips"
+      ]
+    },
+    {
+      "tag": "jokes",
+      "description": "Requests for humor, jokes, or something funny",
+      "patterns": [
+        "Tell me a joke",
+        "Make me laugh",
+        "Say something funny",
+        "Do you know any jokes?",
+        "Give me a quick pun",
+        "Cheer me up with humor",
+        "Joke please"
+      ],
+      "responses": [
+        "Why do programmers prefer dark mode? Because light attracts bugs.",
+        "Why did the database administrator leave his wife? She had one-to-many relationships.",
+        "I told my computer I needed a break—now it won't stop sending me Kit-Kat ads.",
+        "Why was the math book sad? Because it had too many problems."
+      ],
+      "context_set": "jokes",
+      "quick_replies": [
+        "Tell me another",
+        "Share a fun fact",
+        "Thanks!"
+      ]
+    },
+    {
+      "tag": "fun_facts",
+      "description": "Requests for interesting trivia, science, or general knowledge facts",
+      "patterns": [
+        "Share a fun fact",
+        "Tell me something interesting",
+        "Give me a random fact",
+        "Do you know any cool trivia?",
+        "Surprise me with a fact",
+        "Teach me something new today",
+        "Science fact please"
+      ],
+      "responses": [
+        "Octopuses have three hearts and blue blood—two hearts pump blood to the gills, and one pumps it to the rest of the body.",
+        "Honey never spoils: archaeologists have found 3,000-year-old jars of honey in Egyptian tombs that are still edible.",
+        "A day on Venus is longer than a year on Venus because it rotates very slowly on its axis.",
+        "Bananas are botanically berries, whereas strawberries are not."
+      ],
+      "context_set": "facts",
+      "quick_replies": [
+        "Tell me another",
+        "Tell me a joke",
+        "Study tips"
+      ]
+    },
+    {
+      "tag": "followup_more",
+      "description": "Context-aware follow-up asking for another item or deeper explanation on the current topic",
+      "context_filter": ["jokes", "facts", "productivity", "study", "coding"],
+      "patterns": [
+        "Tell me another",
+        "One more",
+        "Another one please",
+        "Give me more",
+        "Tell me more",
+        "Explain further",
+        "Elaborate on that"
+      ],
+      "responses": [
+        "Here's more on that topic!"
+      ]
+    },
+    {
+      "tag": "productivity_tips",
+      "description": "Advice on focus, time management, habits, and getting things done",
+      "patterns": [
+        "Give me productivity tips",
+        "How can I focus better?",
+        "Help me stop procrastinating",
+        "Time management advice",
+        "How do I plan my day?",
+        "Tips for staying organized",
+        "Beat distraction while working"
+      ],
+      "responses": [
+        "Three practical habits for deep focus:\n1. **Timebox in 25–45 min blocks** with your phone in another room.\n2. **Pick one top priority** before checking messages or feeds.\n3. **Use the 2-minute rule**: if a small task takes under 2 minutes, finish it immediately instead of queuing it."
+      ],
+      "context_set": "productivity",
+      "quick_replies": [
+        "Tell me more",
+        "Study tips",
+        "Coding advice"
+      ]
+    },
+    {
+      "tag": "study_learning",
+      "description": "Study techniques, learning faster, exam prep, and memory retention",
+      "patterns": [
+        "How should I study for an exam?",
+        "Study tips",
+        "How can I learn faster?",
+        "Best way to remember what I read",
+        "Tips for taking better notes",
+        "How do I prepare for a test?",
+        "Effective learning techniques"
+      ],
+      "responses": [
+        "The highest-leverage study loop:\n1. **Active recall**: close your notes and test yourself from memory.\n2. **Spaced repetition**: review material after 1, 3, and 7 days instead of cramming.\n3. **Feynman technique**: explain the concept in plain language to expose gaps."
+      ],
+      "context_set": "study",
+      "quick_replies": [
+        "Tell me more",
+        "Productivity tips",
+        "Coding advice"
+      ]
+    },
+    {
+      "tag": "coding_advice",
+      "description": "General programming best practices, debugging, and learning to code",
+      "patterns": [
+        "Coding advice",
+        "How do I get better at programming?",
+        "Tips for debugging code",
+        "How do I debug software bugs?",
+        "Best practices for writing clean code",
+        "How should I practice Python?",
+        "Software development tips",
+        "How to structure a coding project"
+      ],
+      "responses": [
+        "Core habits that level up software engineering:\n1. **Reproduce before fixing**: isolate the smallest input that triggers a bug.\n2. **Keep functions small & single-purpose** with clear names.\n3. **Write automated tests** for edge cases as soon as behavior stabilizes."
+      ],
+      "context_set": "coding",
+      "quick_replies": [
+        "Tell me more",
+        "Study tips",
+        "Ask a general question"
+      ]
+    },
+    {
+      "tag": "feeling_stressed",
+      "description": "Supportive response when the user feels overwhelmed, tired, or stressed",
+      "patterns": [
+        "I am feeling stressed",
+        "I'm overwhelmed today",
+        "Feeling really tired and burned out",
+        "I have too much work to do",
+        "Feeling anxious about my deadline",
+        "Rough day today"
+      ],
+      "responses": [
+        "Take a slow breath—it's completely normal to feel stretched thin on busy days. Try picking just **one tiny, 10-minute task** right now (or take a short walk and water break first) rather than looking at the whole list at once."
+      ],
+      "context_set": "wellbeing",
+      "quick_replies": [
+        "Productivity tips",
+        "Tell me a joke",
+        "Thanks"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "description": "Expressions of gratitude or positive acknowledgment",
+      "patterns": [
+        "Thank you",
+        "Thanks!",
+        "Thanks a lot",
+        "Appreciate it",
+        "That helped, thanks",
+        "Awesome, thank you",
+        "Cool, thanks",
+        "Cheers"
+      ],
+      "responses": [
+        "You're very welcome! Anything else I can help with?",
+        "Happy to help! Feel free to ask whatever comes to mind.",
+        "Glad that helped!"
+      ],
+      "context_set": "general",
+      "quick_replies": [
+        "Ask another question",
+        "That's all, goodbye"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "description": "Farewells and ending the conversation",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "Have a great day",
+        "That's all, goodbye",
+        "Talk to you later",
+        "Exit",
+        "Quit",
+        "Gotta go"
+      ],
+      "responses": [
+        "Goodbye! Have a wonderful day ahead!",
+        "See you later! Your session transcript has been saved.",
+        "Take care—feel free to drop back in anytime!"
+      ],
+      "context_clear": true,
+      "quick_replies": []
+    }
+  ],
+  "fallbacks": [
+    "I'm not completely sure I understood that in offline mode. Could you rephrase, try `help` to see supported topics, or connect an LLM key in Model settings for open-ended questions?",
+    "Hmm, I don't have a direct match for that yet. You can ask me about time/date, quick math, study/coding/productivity tips, jokes, fun facts, or enable an LLM key for general Q&A."
+  ]
+}

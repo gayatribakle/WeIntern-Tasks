@@ -1,0 +1,14 @@
+[2026-12-20T15:21:18.880777+00:00] Turn 1 | intent=greeting (conf=96.00%, ctx=general, fallback=False)
+  USER: My name is Maya
+  BOT : Nice to meet you, **Maya**! I'm PulseDesk AI. Ask me anything about PulseMetrics pricing, billing, integrations, or support.
+  ENTITIES: {"user_name": "Maya"}
+
+[2026-12-20T15:22:22.707214+00:00] Turn 2 | intent=pricing_plans (conf=88.71%, ctx=pricing, fallback=False)
+  USER: What are your pricing plans?
+  BOT : PulseMetrics offers three plans:
+• **Starter ($0/mo)**: Up to 3 team members, 5 dashboards, 7-day data retention.
+• **Pro ($29/user/mo)**: Unlimited dashboards, 1-year retention, Slack/GitHub integrations, CSV/PDF exports (14-day free trial included).
+• **Enterprise (Custom)**: SSO/SAML, dedicated SLA, audit logs, and custom retention.
+
+Billing annually saves 20%! Would you like me to calculate annual pricing or compare specific features?
+

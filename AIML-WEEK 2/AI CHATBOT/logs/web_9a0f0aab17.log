@@ -1,0 +1,29 @@
+[2026-12-20T18:34:30.456057+00:00] Turn 1 | intent=password_reset (conf=89.09%, ctx=auth, fallback=False)
+  USER: How do I reset my password?
+  BOT : To reset your password, click **Forgot Password?** on the login screen and enter your registered email—a reset link arrives within 2 minutes (check spam if missing). If you're locked out due to lost **2FA/MFA**, use one of your 8-digit backup recovery codes or ask me to connect you to Security Support for identity verification.
+
+[2026-12-20T18:34:42.562680+00:00] Turn 2 | intent=greeting (conf=51.35%, ctx=general, fallback=False)
+  USER: how are you
+  BOT : Hi there! Thanks for reaching out to PulseMetrics. What can I assist you with?
+
+[2026-12-20T18:34:51.951958+00:00] Turn 3 | intent=human_handoff (conf=38.88%, ctx=handoff_email, fallback=False)
+  USER: i need support
+  BOT : I can escalate this right away! Our live support team is available **24/7 for Pro & Enterprise** and **Mon–Fri 9am–6pm EST for Starter**. Please share your **account email** (or reply with your preferred contact email) and I'll attach our conversation log to a priority ticket.
+
+[2026-12-20T18:35:18.907312+00:00] Turn 4 | intent=general_cancel (conf=92.00%, ctx=general, fallback=False)
+  USER: Never mind, thanks
+  BOT : No problem—I won't open a ticket. Let me know if you'd like help with anything else!
+
+[2026-12-20T18:35:26.963745+00:00] Turn 5 | intent=help_capabilities (conf=82.08%, ctx=general, fallback=False)
+  USER: Help menu
+  BOT : I can help you with:
+• Pricing plans & free trials
+• Billing, invoices & refunds
+• Account setup, login & 2FA recovery
+• Team roles & permissions
+• API keys, webhooks & integrations
+• Dashboard analytics & exports
+• Bug reports & live agent handoff
+
+In CLI mode you can also use `/help`, `/history`, `/context`, `/reset`, and `/quit`.
+

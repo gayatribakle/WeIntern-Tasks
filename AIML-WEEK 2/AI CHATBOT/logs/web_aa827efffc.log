@@ -1,0 +1,4 @@
+[2026-12-20T15:19:27.108073+00:00] Turn 1 | intent=password_reset (conf=89.09%, ctx=auth, fallback=False)
+  USER: How do I reset my password?
+  BOT : To reset your password, click **Forgot Password?** on the login screen and enter your registered email—a reset link arrives within 2 minutes (check spam if missing). If you're locked out due to lost **2FA/MFA**, use one of your 8-digit backup recovery codes or ask me to connect you to Security Support for identity verification.
+

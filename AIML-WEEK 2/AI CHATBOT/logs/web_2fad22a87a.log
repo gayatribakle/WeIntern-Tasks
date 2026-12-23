@@ -1,0 +1,14 @@
+[2026-12-20T19:16:09.587992+00:00] Turn 1 | intent=greeting (conf=96.00%, ctx=general, fallback=False)
+  USER: My name is Maya
+  BOT : Nice to meet you, **Maya**! What would you like to chat about today?
+  ENTITIES: {"user_name": "Maya"}
+
+[2026-12-20T19:16:11.948551+00:00] Turn 2 | intent=math_calculation (conf=97.00%, ctx=math, fallback=False)
+  USER: Calculate (45 + 15) * 2
+  BOT : `(45 + 15) * 2` = **120**
+  ENTITIES: {"math_expression": "(45 + 15) * 2", "math_result": 120}
+
+[2026-12-20T19:16:13.467085+00:00] Turn 3 | intent=jokes (conf=88.12%, ctx=jokes, fallback=False)
+  USER: Tell me a joke
+  BOT : Why was the math book sad? Because it had too many problems.
+

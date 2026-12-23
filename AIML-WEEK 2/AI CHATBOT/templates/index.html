@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Chat — AI Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="workspace">
+    <!-- Primary Chat Column -->
+    <main class="chat-pane">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <div>
+            <h1 class="topbar-title">Nova Chat</h1>
+          </div>
+        </div>
+
+        <nav class="topbar-actions" aria-label="Session actions">
+          <button id="btn-inspector-toggle" class="btn btn-ghost mobile-only" type="button" aria-expanded="false" aria-controls="inspector-pane">
+            Inspector
+          </button>
+          <button id="btn-model" class="btn btn-ghost" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Model
+          </button>
+          <button id="btn-intents" class="btn btn-ghost" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            Intents
+          </button>
+          <button id="btn-export" class="btn btn-ghost" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Export
+          </button>
+          <button id="btn-reset" class="btn btn-secondary" type="button">New session</button>
+        </nav>
+      </header>
+
+      <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+      <section id="chat-messages" class="messages" aria-live="polite" aria-label="Conversation transcript"></section>
+
+      <div id="quick-replies" class="suggestions" aria-label="Suggested follow-ups"></div>
+
+      <form id="chat-form" class="composer" novalidate>
+        <label for="chat-input" class="sr-only">Message Nova Chat</label>
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask anything, say hi, calculate math, or ask for a joke or tip..."
+          autocomplete="off"
+          maxlength="1000"
+        />
+        <button id="btn-send" class="btn btn-primary" type="submit">
+          <span id="send-label">Send</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Session Context & Classification Inspector -->
+    <aside id="inspector-pane" class="inspector-pane" aria-label="Session inspector">
+      <div class="inspector-head">
+        <h2>Session Inspector</h2>
+        <button id="btn-inspector-close" class="btn btn-ghost mobile-only" type="button" aria-label="Close inspector">Done</button>
+      </div>
+
+      <section class="inspector-section">
+        <h3>Dialogue State</h3>
+        <dl class="kv-list">
+          <div class="kv-row">
+            <dt>Session</dt>
+            <dd id="session-pill" class="mono">new</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Topic</dt>
+            <dd id="ctx-topic" class="mono">none</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Turns</dt>
+            <dd id="ctx-turns" class="mono">0</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Fallbacks</dt>
+            <dd id="ctx-fallbacks" class="mono">0</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Log</dt>
+            <dd id="log-filename" class="mono truncate">—</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Engine</dt>
+            <dd id="ctx-engine" class="mono truncate">hybrid</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Source</dt>
+            <dd id="ctx-source" class="mono truncate">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="inspector-section">
+        <div class="section-row">
+          <h3>Intent Classification</h3>
+          <span id="pred-conf" class="mono muted">0%</span>
+        </div>
+        <div id="pred-intent" class="pred-primary mono">—</div>
+        <div class="meter-track" aria-hidden="true">
+          <div id="pred-bar" class="meter-fill" style="width: 0%;"></div>
+        </div>
+        <div id="pred-candidates" class="candidate-table">
+          <p class="empty-note">Awaiting first message.</p>
+        </div>
+      </section>
+
+      <section class="inspector-section">
+        <h3>Captured Entities</h3>
+        <div id="entities-list" class="entity-table">
+          <p class="empty-note">None captured.</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Supported Intents Dialog -->
+  <div id="intents-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Supported Intents</h2>
+        </div>
+        <button id="btn-close-modal" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <div class="modal-search">
+        <label for="intents-filter" class="sr-only">Filter intents</label>
+        <input id="intents-filter" type="search" placeholder="Filter intents or trigger phrases..." />
+      </div>
+      <div id="intents-list" class="intents-list"></div>
+    </div>
+  </div>
+
+  <!-- Language Model Settings Dialog -->
+  <div id="model-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="model-modal-title">
+    <div class="modal-panel modal-panel-sm">
+      <div class="modal-head">
+        <h2 id="model-modal-title">Language Model Settings</h2>
+        <button id="btn-close-model" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <form id="model-form" class="model-form">
+        <div id="model-feedback" class="model-feedback hidden" role="status"></div>
+
+        <div class="field">
+          <label for="cfg-mode">Mode</label>
+          <select id="cfg-mode">
+            <option value="hybrid">Hybrid (Intents + Context + LLM)</option>
+            <option value="llm">LLM Direct (Multi-turn Language Model)</option>
+            <option value="local">Local Offline (Intents + NLP only)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cfg-provider">Provider</label>
+          <select id="cfg-provider">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI / OpenAI-Compatible (or Ollama)</option>
+            <option value="anthropic">Anthropic Claude</option>
+            <option value="none">None (Offline only)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cfg-model">Model name</label>
+          <input id="cfg-model" type="text" placeholder="gemini-2.5-flash" />
+        </div>
+
+        <div class="field">
+          <label for="cfg-apikey">API key</label>
+          <input id="cfg-apikey" type="password" placeholder="Leave blank to keep current or use env var" autocomplete="off" />
+          <span id="cfg-key-status" class="field-hint"></span>
+        </div>
+
+        <div class="field">
+          <label for="cfg-baseurl">Base URL (optional, for Ollama or custom OpenAI endpoint)</label>
+          <input id="cfg-baseurl" type="url" placeholder="http://localhost:11434/v1" />
+        </div>
+
+        <div class="model-actions">
+          <button id="btn-save-model" class="btn btn-primary" type="submit">Save configuration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

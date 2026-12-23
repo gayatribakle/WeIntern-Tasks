@@ -1,0 +1,12 @@
+Data Analyst — Product & Growth
+
+Overview
+Join our analytics team to transform product telemetry and customer data into actionable business insights.
+
+Requirements
+- 2+ years of experience in data analytics or business intelligence.
+- Expert-level SQL and relational database querying (PostgreSQL, BigQuery, or Snowflake).
+- Strong analytical programming in Python using Pandas, NumPy, Matplotlib, and Seaborn.
+- Proven experience building executive dashboards in Tableau or Power BI and advanced Excel modeling.
+- Solid grasp of A/B Testing, Statistical Modeling, and ETL workflows.
+- Bachelor's degree in Statistics, Economics, Mathematics, or Computer Science.

@@ -1,0 +1,12 @@
+[2026-12-20T19:13:16.375909+00:00] Turn 1 | intent=greeting (conf=59.83%, ctx=general, fallback=False)
+  USER: hey
+  BOT : Hi there! How can I help you today?
+
+[2026-12-20T19:13:22.944128+00:00] Turn 2 | intent=fallback (conf=14.77%, ctx=general, fallback=True)
+  USER: whats up dude
+  BOT : I'm not completely sure I understood that in offline mode. Could you rephrase, try `help` to see supported topics, or connect an LLM key in Model settings for open-ended questions?
+
+[2026-12-20T19:16:30.911306+00:00] Turn 3 | intent=fun_facts (conf=87.40%, ctx=facts, fallback=False)
+  USER: Share a fun fact
+  BOT : Honey never spoils: archaeologists have found 3,000-year-old jars of honey in Egyptian tombs that are still edible.
+

@@ -1,0 +1,11 @@
+Flask>=3.0.0
+spacy>=3.7.0
+scikit-learn>=1.3.0
+numpy>=1.24.0
+colorama>=0.4.6
+python-dotenv>=1.0.0
+requests>=2.31.0
+pytest>=8.0.0
+# Optional LLM SDKs (used when API keys are configured)
+google-genai>=1.0.0
+anthropic>=0.40.0

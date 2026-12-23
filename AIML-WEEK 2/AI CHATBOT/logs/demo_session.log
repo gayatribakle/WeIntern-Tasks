@@ -1,0 +1,62 @@
+[2026-12-20T19:12:04.857048+00:00] Turn 1 | intent=greeting (conf=96.00%, ctx=general, fallback=False)
+  USER: My name is Maya
+  BOT : Nice to meet you, **Maya**! What would you like to chat about today?
+  ENTITIES: {"user_name": "Maya"}
+
+[2026-12-20T19:12:04.872022+00:00] Turn 2 | intent=about_bot (conf=83.46%, ctx=general, fallback=False)
+  USER: What can you do?
+  BOT : I'm **Nova**, a general-purpose conversational AI assistant. I can:
+• Chat naturally and remember context across turns (including your name and active topic)
+• Tell jokes and share science/history fun facts
+• Tell the current date and time
+• Solve quick math expressions
+• Share study, coding, and productivity tips
+• Answer open-ended questions when an LLM API key is connected
+
+[2026-12-20T19:12:04.903006+00:00] Turn 3 | intent=date_time (conf=87.95%, ctx=date_time, fallback=False)
+  USER: What time is it?
+  BOT : It is currently **12:42 AM** on **Monday, December 21, 2026**.
+
+[2026-12-20T19:12:04.905040+00:00] Turn 4 | intent=math_calculation (conf=97.00%, ctx=math, fallback=False)
+  USER: Calculate (45 + 15) * 2
+  BOT : `(45 + 15) * 2` = **120**
+  ENTITIES: {"math_expression": "(45 + 15) * 2", "math_result": 120}
+
+[2026-12-20T19:12:04.914101+00:00] Turn 5 | intent=jokes (conf=88.12%, ctx=jokes, fallback=False)
+  USER: Tell me a joke
+  BOT : Why do programmers prefer dark mode? Because light attracts bugs.
+
+[2026-12-20T19:12:04.926793+00:00] Turn 6 | intent=followup_more (conf=100.00%, ctx=jokes, fallback=False)
+  USER: Tell me another
+  BOT : Why was the math book sad? Because it had too many problems.
+
+[2026-12-20T19:12:04.940600+00:00] Turn 7 | intent=productivity_tips (conf=83.37%, ctx=productivity, fallback=False)
+  USER: Give me productivity tips
+  BOT : Three practical habits for deep focus:
+1. **Timebox in 25–45 min blocks** with your phone in another room.
+2. **Pick one top priority** before checking messages or feeds.
+3. **Use the 2-minute rule**: if a small task takes under 2 minutes, finish it immediately instead of queuing it.
+
+[2026-12-20T19:12:04.952475+00:00] Turn 8 | intent=followup_more (conf=100.00%, ctx=productivity, fallback=False)
+  USER: Tell me more
+  BOT : Another helpful method is **eat the frog**: tackle your hardest creative work in the first 60 minutes of your day before meetings or notifications fragment your attention.
+
+[2026-12-20T19:12:04.954307+00:00] Turn 9 | intent=context_memory_recall (conf=95.00%, ctx=productivity, fallback=False)
+  USER: What did I ask earlier?
+  BOT : Here is what we talked about so far:
+- Turn 4: "Calculate (45 + 15) * 2" (math_calculation)
+- Turn 5: "Tell me a joke" (jokes)
+- Turn 6: "Tell me another" (followup_more)
+- Turn 7: "Give me productivity tips" (productivity_tips)
+- Turn 8: "Tell me more" (followup_more)
+
+[2026-12-20T19:12:04.954307+00:00] Turn 10 | intent=fallback (conf=0.00%, ctx=productivity, fallback=True)
+  USER: asdfghjkl
+  BOT : I'm not completely sure I understood that in offline mode. Could you rephrase, try `help` to see supported topics, or connect an LLM key in Model settings for open-ended questions?
+
+(Current topic: **productivity** — you can ask to hear more on this or type `help` to switch topics.)
+
+[2026-12-20T19:12:04.961560+00:00] Turn 11 | intent=goodbye (conf=56.25%, ctx=none, fallback=False)
+  USER: Thanks, goodbye!
+  BOT : Goodbye! Have a wonderful day ahead!
+

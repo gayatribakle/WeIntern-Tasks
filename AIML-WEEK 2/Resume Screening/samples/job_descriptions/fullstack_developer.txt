@@ -1,0 +1,12 @@
+Full-Stack Software Engineer
+
+Role Overview
+We are hiring a Full-Stack Software Engineer with 3+ years of experience building modern SaaS web applications end-to-end.
+
+Required Skills & Qualifications
+- 3+ years of software engineering experience with TypeScript, JavaScript, React, and Next.js.
+- Strong backend development skills with Node.js, Express.js, or Python (FastAPI / Django).
+- Experience designing schemas and optimizing queries in PostgreSQL and Redis.
+- Proficiency with REST API and GraphQL design, Tailwind CSS, HTML, and CSS.
+- Production deployment experience using Docker, AWS, Git, and GitHub Actions (CI/CD).
+- Bachelor's degree in Computer Science or equivalent practical experience.

@@ -1,0 +1,19 @@
+Aarav Patel
+aarav.patel@email.com | +91-98765-43210 | linkedin.com/in/aaravpatel-ds
+
+OBJECTIVE
+Recent Computer Science graduate with 1 year of internship and academic project experience in Machine Learning, Python, and NLP.
+
+TECHNICAL SKILLS
+Python, C++, SQL, Scikit-learn, Pandas, NumPy, Matplotlib, NLTK, TensorFlow, Flask, Git, Streamlit
+
+EXPERIENCE
+Data Science Intern | NovaTech Solutions | Jun 2024 - Dec 2024
+- Built a prototype FAQ classifier using NLTK preprocessing, TF-IDF vectorization, and Scikit-learn logistic regression.
+- Visualized exploratory findings with Pandas and Matplotlib inside a Streamlit demo app.
+
+PROJECTS
+- Resume Keyword Matcher: Extracted skills from text resumes and computed cosine similarity scores in Python.
+
+EDUCATION
+B.Tech in Computer Science, Vellore Institute of Technology (2024)

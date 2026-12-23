@@ -1,0 +1,27 @@
+[2026-12-20T18:22:49.226916+00:00] Turn 1 | intent=greeting (conf=96.00%, ctx=general, fallback=False)
+  USER: My name is Maya
+  BOT : Nice to meet you, **Maya**! I'm PulseDesk AI. Ask me anything about PulseMetrics pricing, billing, integrations, or support.
+  ENTITIES: {"user_name": "Maya"}
+
+[2026-12-20T18:22:58.479832+00:00] Turn 2 | intent=pricing_plans (conf=88.71%, ctx=pricing, fallback=False)
+  USER: What are your pricing plans?
+  BOT : PulseMetrics offers three plans:
+• **Starter ($0/mo)**: Up to 3 team members, 5 dashboards, 7-day data retention.
+• **Pro ($29/user/mo)**: Unlimited dashboards, 1-year retention, Slack/GitHub integrations, CSV/PDF exports (14-day free trial included).
+• **Enterprise (Custom)**: SSO/SAML, dedicated SLA, audit logs, and custom retention.
+
+Billing annually saves 20%! Would you like me to calculate annual pricing or compare specific features?
+
+[2026-12-20T18:23:07.624095+00:00] Turn 3 | intent=pricing_followup (conf=72.33%, ctx=pricing, fallback=False)
+  USER: How much is it annually for 10 users?
+  BOT : With **annual billing**, the Pro plan drops by 20% from $29 to **$23.20/user/month** (billed yearly). The 14-day Pro trial requires **no credit card**, and you can upgrade, downgrade, or switch between monthly and annual anytime in **Settings > Billing**.
+
+💡 **Estimate for 10 seats on Pro**: **$290.00/mo** (monthly) or **$232.00/mo** billed annually.
+  ENTITIES: {"team_size": 10, "billing_cycle": "annual"}
+
+[2026-12-20T18:23:20.788919+00:00] Turn 4 | intent=pricing_followup (conf=25.12%, ctx=pricing, fallback=False)
+  USER: What is the weather in Tokyo?
+  BOT : With **annual billing**, the Pro plan drops by 20% from $29 to **$23.20/user/month** (billed yearly). The 14-day Pro trial requires **no credit card**, and you can upgrade, downgrade, or switch between monthly and annual anytime in **Settings > Billing**.
+
+💡 **Estimate for 10 seats on Pro**: **$290.00/mo** (monthly) or **$232.00/mo** billed annually.
+

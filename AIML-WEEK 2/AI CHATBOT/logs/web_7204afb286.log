@@ -1,0 +1,31 @@
+[2026-12-20T19:22:22.905664+00:00] Turn 1 | intent=about_bot (conf=83.46%, ctx=general, fallback=False)
+  USER: What can you do?
+  BOT : I'm **Nova**, a general-purpose conversational AI assistant. I can:
+• Chat naturally and remember context across turns (including your name and active topic)
+• Tell jokes and share science/history fun facts
+• Tell the current date and time
+• Solve quick math expressions
+• Share study, coding, and productivity tips
+• Answer open-ended questions when an LLM API key is connected
+
+[2026-12-20T19:22:28.004154+00:00] Turn 2 | intent=math_calculation (conf=97.00%, ctx=math, fallback=False)
+  USER: Calculate 24 * 15
+  BOT : `24 * 15` = **360**
+  ENTITIES: {"math_expression": "24 * 15", "math_result": 360}
+
+[2026-12-20T19:22:40.424094+00:00] Turn 3 | intent=fallback (conf=16.28%, ctx=math, fallback=True)
+  USER: ARE YOU MAD
+  BOT : I'm not completely sure I understood that in offline mode. Could you rephrase, try `help` to see supported topics, or connect an LLM key in Model settings for open-ended questions?
+
+(Current topic: **math** — you can ask to hear more on this or type `help` to switch topics.)
+
+[2026-12-20T19:22:52.237302+00:00] Turn 4 | intent=about_bot (conf=81.70%, ctx=general, fallback=False)
+  USER: HELP
+  BOT : I'm **Nova**, a general-purpose conversational AI assistant. I can:
+• Chat naturally and remember context across turns (including your name and active topic)
+• Tell jokes and share science/history fun facts
+• Tell the current date and time
+• Solve quick math expressions
+• Share study, coding, and productivity tips
+• Answer open-ended questions when an LLM API key is connected
+

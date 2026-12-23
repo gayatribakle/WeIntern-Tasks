@@ -1,0 +1,21 @@
+Marcus Chen
+marcus.chen@email.com | (206) 555-0148 | github.com/marcuschen
+
+SUMMARY
+Backend & Machine Learning Systems Engineer with 4.5 years of experience building scalable APIs and data pipelines in Python and AWS.
+
+CORE COMPETENCIES
+- Languages: Python, SQL, Go
+- Frameworks & Tools: FastAPI, Flask, Django, Docker, Kubernetes, AWS, PostgreSQL, Redis, Git, CI/CD, Pytest
+- Data & ML: Scikit-learn, Pandas, NumPy, XGBoost, Natural Language Processing, TF-IDF, Airflow
+
+EXPERIENCE
+Senior Python Engineer | FinStream Technologies | May 2021 - Present
+- Built low-latency scoring APIs using FastAPI, PostgreSQL, and Docker deployed on AWS ECS.
+- Implemented automated ETL pipelines with Airflow and Scikit-learn risk models with 95% Pytest coverage.
+
+Software Engineer | DataForge Systems | Jun 2019 - Apr 2021
+- Developed Flask REST APIs and SQL reporting services; automated CI/CD releases via GitHub Actions.
+
+EDUCATION
+B.S. in Computer Science, University of Washington (2019)

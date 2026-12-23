@@ -1,0 +1,15 @@
+Senior Machine Learning & NLP Engineer
+
+About the Role
+We are seeking a Senior Machine Learning & NLP Engineer with 4+ years of industry experience to design, train, and deploy production text-analytics and recommendation pipelines.
+
+Required Qualifications & Skills
+- 4+ years of professional experience building machine learning and NLP systems in Python.
+- Strong proficiency with Scikit-learn, PyTorch or TensorFlow, NLTK, spaCy, and HuggingFace Transformers.
+- Hands-on experience with TF-IDF, cosine similarity, information retrieval, and Large Language Models (RAG).
+- Experience deploying scalable REST API services using FastAPI or Flask, Docker, and Kubernetes on AWS.
+- Solid foundation in SQL, PostgreSQL, Pandas, NumPy, Git, and CI/CD pipelines.
+- Bachelor's or Master's degree in Computer Science, Data Science, or a related quantitative field.
+
+Preferred
+- Experience with Streamlit dashboards, Pytest unit testing, and MLflow or Airflow.
